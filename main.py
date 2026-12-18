@@ -1,19 +1,20 @@
 import os
 
-RECIPE = """Velvet Espresso Simmer Pot
+TEXT = """Vanilla Coffee Room Scent
 
-Need: 750 ml water, 30 g coarse coffee (4 tbsp), 2 tsp vanilla extract, 1 tbsp brown sugar, 1 tsp cocoa, 1 cinnamon stick, 5 cm orange peel (no pith), 2 cracked cardamom pods, pinch of salt.
-
-1. Put all but vanilla in a small pan. Warm on low until tiny bubbles rise, about 5 minutes. Never boil.
-2. Lid ajar, simmer lowest heat 25 minutes. Add 100 ml hot water if it falls by a third.
-3. Off heat, stir in vanilla, simmer 10 minutes more. Late vanilla stays soft, not cooked away.
-4. Let steam drift, never unattended. Scents one room 2 hours. Refrigerate, re-simmer once next day, discard.
-
-Dark rounded coffee under warm-cream vanilla, orange and cardamom lifting the edges: a quiet hotel lounge, not a spilled latte. Room only; do not drink or apply to skin.
+Lightly crack 40g whole coffee beans, not ground, so the coffee stays mellow. Rub seeds from 1 split vanilla pod into 12g dark brown sugar. Mix with beans, pod in 1cm pieces, 20g rice toasted dry 3 minutes and cooled, 6g cocoa nibs, 2g dried orange peel and 1/2 broken cinnamon stick. Rice carries the scent and keeps the blend dry. Seal 24 hours.
+Warm 20g (about 2 tablespoons) in a heatproof dish at 80C for 20 minutes, or on a radiator for 1 hour. Shake before use, cool and return to jar. After 2 weeks, stir in seeds from 1/2 vanilla pod.
+Room scent only: do not eat, drink or apply to skin. Keep dry, away from flame.
+Scent: vanilla first, then warm espresso and cocoa, a faint orange lift last. A quiet patisserie, with nothing bitter or sugary taking over.
 """
 
-os.makedirs("/output", exist_ok=True)
-with open("/output/entry.txt", "w", encoding="utf-8") as f:
-    f.write(RECIPE)
-print(RECIPE)
-print(len(RECIPE), "characters")
+
+def main():
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    os.makedirs(out_dir, exist_ok=True)
+    with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
+        f.write(TEXT)
+
+
+if __name__ == "__main__":
+    main()
