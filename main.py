@@ -1,51 +1,43 @@
-"""Vanilla Coffee Reed Diffuser - luxury room scent recipe (r3)."""
+"""Luxury vanilla coffee room scent recipe (r4).
 
-RECIPE = """Vanilla Coffee Reed Diffuser
+Dry-warmed, not simmered: toasted rice carries the scent and
+releases it slowly, so vanilla stays soft instead of turning
+syrupy and coffee stays toasted instead of bitter.
+"""
 
-A warm, cafe-soft room scent: vanilla first, coffee underneath,
-benzoin holding it together so it reads rich instead of sweet.
+import os
 
-You need
-- 100ml amber bottle
-- 88ml diffuser base
-- 6ml vanilla oleoresin
-- 4ml coffee CO2 extract
-- 2ml benzoin
-- Reed sticks
+RECIPE = """Velvet Vanilla Coffee Room Scent
 
-Make it
-1. Pour the 88ml base into the 100ml amber bottle.
-2. Add 6ml vanilla oleoresin, 4ml coffee CO2, and 2ml benzoin.
-   That is 100ml total: 88 + 6 + 4 + 2.
-3. Cap and swirl gently until fully blended. Do not shake hard;
-   you want it mixed, not foamy.
-4. Rest 48h in a cool, dark place. This is where the vanilla and
-   coffee stop smelling separate and start smelling like one scent.
+40g short-grain rice; 18g dark-roast beans, cracked coarse; 1 vanilla pod, seeds scraped, pod chopped; 12g dark brown sugar; 1 tsp cocoa; 1 cardamom pod, crushed; 3cm orange zest, no pith; pinch salt.
 
-Use it
-- Insert 8 reeds for a living room, 6 reeds for a bedroom.
-- Flip the reeds weekly to refresh the throw, over a sink so
-  drips do not land on furniture.
-- Place at chest height, away from direct sun and heat, so the
-  scent moves through the room instead of pooling on the floor.
-- Lasts 6-8 weeks. When the throw fades near the end, flip more
-  often before adding fresh reeds.
+1. Toast rice dry, medium-low, 6 min, stirring, till pale gold; cool 5 min.
+2. Rub vanilla seeds into sugar till damp; add pod, coffee, cocoa, cardamom, zest, salt, rice.
+3. Seal 12h: vanilla sugar coats grains and beans, melding the notes.
+4. Warm in shallow ovenproof dish, 80C/175F, 20 min, stir halfway. Re-warm 10 min daily; replace in 5 days.
 
-Safety
-Room scent only. Do not apply to skin, do not ingest, and keep
-away from children, pets, open flame, and finished wood surfaces.
-Wipe spills immediately; the oils can mark furniture.
+Scent: vanilla cream over toasted coffee and cocoa, bright cardamom-orange, warm rice beneath: a quiet hotel cafe, never syrupy or bitter. Room only; never eat, apply to skin, or leave warming unattended.
 """
 
 
+def _write(directory):
+    os.makedirs(directory, exist_ok=True)
+    path = os.path.join(directory, "entry.txt")
+    with open(path, "w", encoding="utf-8") as handle:
+        handle.write(RECIPE)
+
+
 def main():
-    print(RECIPE)
-    for path in ("output.txt", "/tmp/output.txt"):
+    print(RECIPE, end="")
+    candidates = []
+    env_dir = os.environ.get("MAKEFUN_OUTPUT_DIR")
+    if env_dir:
+        candidates.append(env_dir)
+    candidates.extend(["/output", os.path.join(os.getcwd(), "output")])
+    for directory in candidates:
         try:
-            with open(path, "w", encoding="utf-8") as f:
-                f.write(RECIPE)
-            break
-        except OSError:
+            _write(directory)
+        except Exception:
             continue
 
 
