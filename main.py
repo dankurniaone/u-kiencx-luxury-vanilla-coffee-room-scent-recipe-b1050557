@@ -1,19 +1,52 @@
-import os
+"""Vanilla Coffee Reed Diffuser - luxury room scent recipe (r3)."""
 
-TEXT = """Vanilla Coffee Room Scent
+RECIPE = """Vanilla Coffee Reed Diffuser
 
-Lightly crack 40g whole coffee beans, not ground, so the coffee stays mellow. Rub seeds from 1 split vanilla pod into 12g dark brown sugar. Mix with beans, pod in 1cm pieces, 20g rice toasted dry 3 minutes and cooled, 6g cocoa nibs, 2g dried orange peel and 1/2 broken cinnamon stick. Rice carries the scent and keeps the blend dry. Seal 24 hours.
-Warm 20g (about 2 tablespoons) in a heatproof dish at 80C for 20 minutes, or on a radiator for 1 hour. Shake before use, cool and return to jar. After 2 weeks, stir in seeds from 1/2 vanilla pod.
-Room scent only: do not eat, drink or apply to skin. Keep dry, away from flame.
-Scent: vanilla first, then warm espresso and cocoa, a faint orange lift last. A quiet patisserie, with nothing bitter or sugary taking over.
+A warm, cafe-soft room scent: vanilla first, coffee underneath,
+benzoin holding it together so it reads rich instead of sweet.
+
+You need
+- 100ml amber bottle
+- 88ml diffuser base
+- 6ml vanilla oleoresin
+- 4ml coffee CO2 extract
+- 2ml benzoin
+- Reed sticks
+
+Make it
+1. Pour the 88ml base into the 100ml amber bottle.
+2. Add 6ml vanilla oleoresin, 4ml coffee CO2, and 2ml benzoin.
+   That is 100ml total: 88 + 6 + 4 + 2.
+3. Cap and swirl gently until fully blended. Do not shake hard;
+   you want it mixed, not foamy.
+4. Rest 48h in a cool, dark place. This is where the vanilla and
+   coffee stop smelling separate and start smelling like one scent.
+
+Use it
+- Insert 8 reeds for a living room, 6 reeds for a bedroom.
+- Flip the reeds weekly to refresh the throw, over a sink so
+  drips do not land on furniture.
+- Place at chest height, away from direct sun and heat, so the
+  scent moves through the room instead of pooling on the floor.
+- Lasts 6-8 weeks. When the throw fades near the end, flip more
+  often before adding fresh reeds.
+
+Safety
+Room scent only. Do not apply to skin, do not ingest, and keep
+away from children, pets, open flame, and finished wood surfaces.
+Wipe spills immediately; the oils can mark furniture.
 """
 
 
 def main():
-    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-    os.makedirs(out_dir, exist_ok=True)
-    with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
-        f.write(TEXT)
+    print(RECIPE)
+    for path in ("output.txt", "/tmp/output.txt"):
+        try:
+            with open(path, "w", encoding="utf-8") as f:
+                f.write(RECIPE)
+            break
+        except OSError:
+            continue
 
 
 if __name__ == "__main__":
